@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Databases and SQL | Priya Baral, CET138 ePortfolio</title>
+  <meta name="description" content="CET138 Full Stack Development ePortfolio by Priya Baral: Databases and SQL">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-database">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="database.html">Databases</a></li></ul>
+    </div>
+  </nav>
+</header>
+<div class="page-head"><div class="container"><h1>Databases and SQL</h1><p class="lead">How data is stored in tables and read, changed and linked with SQL.</p></div></div>
+<main id="main" class="container page-body">
+
+<section class="defbox">
+  <h2>Definition</h2>
+  <dl>
+    <dt>Formal definition</dt><dd>A database is an organised collection of data stored electronically so that it can be searched, sorted and updated. A relational database keeps data in tables and is queried with SQL.</dd>
+    <dt>In plain words</dt><dd>A place that remembers your data in neat tables, long after the page has been closed.</dd>
+    <dt>Real-life comparison</dt><dd>A spreadsheet workbook. Each sheet is a table, each row is one record and each column is one detail. Unlike a spreadsheet, a database serves many users at once and links sheets together safely.</dd>
+  </dl>
+</section>
+<section class="block">
+  <h2>Tables, rows and columns</h2>
+  <p>A relational database stores data in <strong>tables</strong>. A <strong>row</strong> is one record. A <strong>column</strong> is one kind of detail about every record.</p>
+  <div class="table-responsive"><table class="table table-bordered w-auto">
+    <caption class="small">The <code>students</code> table</caption>
+    <thead><tr><th>id</th><th>name</th><th>year</th><th>mark</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Aisha</td><td>1</td><td>72</td></tr>
+      <tr><td>2</td><td>Ben</td><td>2</td><td>58</td></tr>
+      <tr><td>3</td><td>Chen</td><td>2</td><td>81</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each column has a <strong>data type</strong>, such as <code>INTEGER</code> for whole numbers, <code>VARCHAR(50)</code> for text up to 50 characters, or <code>DATE</code> for dates.</p>
+<pre class="code"><code>CREATE TABLE students (
+  id    INTEGER PRIMARY KEY,
+  name  VARCHAR(50) NOT NULL,
+  year  INTEGER,
+  mark  INTEGER
+);</code></pre>
+  <p>The <strong>primary key</strong> is a column whose value is different in every row, so each record can be found exactly. <code>NOT NULL</code> means the column cannot be left empty.</p>
+</section>
+
+<section class="block">
+  <h2>The four basic actions (CRUD)</h2>
+  <p>Almost every app does the same four things with data. Each one has a SQL command.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th>Action</th><th>SQL</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Create</td><td><code>INSERT</code></td><td><code>INSERT INTO students (name, year, mark) VALUES ('Dev', 1, 65);</code></td></tr>
+      <tr><td>Read</td><td><code>SELECT</code></td><td><code>SELECT name, mark FROM students;</code></td></tr>
+      <tr><td>Update</td><td><code>UPDATE</code></td><td><code>UPDATE students SET mark = 70 WHERE id = 2;</code></td></tr>
+      <tr><td>Delete</td><td><code>DELETE</code></td><td><code>DELETE FROM students WHERE id = 3;</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Filtering, sorting and counting</h2><pre class="code"><code>SELECT * FROM students WHERE year = 2;                -- only year 2
+SELECT name FROM students ORDER BY mark DESC;         -- highest mark first
+SELECT name, mark FROM students ORDER BY mark DESC LIMIT 3;   -- top three
+SELECT COUNT(*) FROM students WHERE mark &gt;= 70;       -- how many scored 70+
+SELECT AVG(mark) FROM students;                       -- the average mark</code></pre>
+  <p>Lines starting with <code>--</code> are comments. SQL keywords are normally written in capitals to make them easy to spot.</p>
+</section>
+<section class="block"><h2>Demo</h2><div class="demo"><h3>Try it: build a query</h3><p class="demo-note">The data below is built into the page. A real database would run the same query on the server.</p>
+<div class="row g-2 mb-2">
+  <div class="col-sm-6"><label class="form-label small mb-0" for="sqlYear">WHERE year</label>
+    <select id="sqlYear" class="form-select form-select-sm"><option value="all">(no filter)</option><option>1</option><option>2</option><option>3</option></select></div>
+  <div class="col-sm-6"><label class="form-label small mb-0" for="sqlOrder">ORDER BY</label>
+    <select id="sqlOrder" class="form-select form-select-sm"><option value="name ASC">name, A to Z</option><option value="mark DESC">mark, highest first</option><option value="mark ASC">mark, lowest first</option></select></div>
+</div>
+<pre class="code mb-2"><code id="sqlQuery"></code></pre>
+<div id="sqlOut" class="table-responsive" aria-live="polite"></div></div>
+<details class="how" open><summary>How this demo works</summary><p>The two drop-down lists choose the parts of the query. JavaScript builds the SQL text from them, for example <code>SELECT name, year, mark FROM students WHERE year = 2 ORDER BY mark DESC;</code>, and shows it. It then filters and sorts a small array of student objects to produce the same result a real database would return, and draws it as a table with a row count. A real app would send the query to a server instead of using an array.</p></details></section>
+
+<section class="block">
+  <h2>Linking tables with a join</h2>
+  <p>Storing everything in one table repeats data. Instead, split it into tables and link them with a <strong>foreign key</strong>, a column that holds another table's primary key.</p><pre class="code"><code>CREATE TABLE courses (
+  id    INTEGER PRIMARY KEY,
+  title VARCHAR(50)
+);
+
+CREATE TABLE students (
+  id        INTEGER PRIMARY KEY,
+  name      VARCHAR(50),
+  course_id INTEGER,
+  FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+
+-- Show each student next to their course title
+SELECT students.name, courses.title
+FROM students
+JOIN courses ON students.course_id = courses.id;</code></pre>
+  <p>This is a <strong>one-to-many</strong> relationship: one course has many students, and each student belongs to one course.</p>
+</section>
+
+<section class="block">
+  <h2>Keeping queries safe: SQL injection</h2>
+  <p>If you build a query by gluing user text into it, a user can type SQL of their own. This is called <strong>SQL injection</strong>.</p>
+  <div class="row g-3">
+    <div class="col-md-6"><p class="mini">Unsafe</p><pre class="code"><code>const sql = "SELECT * FROM users WHERE name = '" + input + "'";
+// input = ' OR '1'='1   returns every user</code></pre></div>
+    <div class="col-md-6"><p class="mini">Safe: a parameterised query</p><pre class="code"><code>db.get("SELECT * FROM users WHERE name = ?", [input], callback);
+// the ? is filled in as data, never as SQL</code></pre></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Running <code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code>, which changes every row.</li>
+    <li>Repeating the same data in many rows instead of linking tables.</li>
+    <li>Building queries from user text instead of using parameters.</li>
+    <li>Using a person's name as the primary key. Names are not unique and can change; use an id.</li>
+  </ul>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Primary key</h3><p>A column that uniquely identifies each row. Example: <code>id</code> in the students table.</p></div></div><div class="col-md-6"><div class="note"><h3>Foreign key</h3><p>A column that points to a row in another table. Example: <code>course_id</code> points to <code>courses.id</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Query</h3><p>A request to the database. Example: <code>SELECT * FROM students;</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Relational and NoSQL</h3><p><strong>Relational</strong> databases (MySQL, PostgreSQL, SQLite) use tables and SQL. <strong>NoSQL</strong> databases (such as MongoDB) store flexible documents that look like JSON.</p></div></div></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>What is a primary key?</summary><p>A column whose value is unique in every row, so each record can be found exactly.</p></details><details class="qa"><summary>Which SQL command reads data?</summary><p><code>SELECT</code>.</p></details><details class="qa"><summary>What happens if you run <code>DELETE FROM students;</code> with no WHERE?</summary><p>Every row in the table is deleted.</p></details><details class="qa"><summary>Why use a parameterised query?</summary><p>So user input is treated as data and cannot change the meaning of the SQL, which prevents SQL injection.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="javascript.html"><small>Previous</small><span>JavaScript</span></a></nav>
+</main>
+<footer class="site-foot"><div class="container">&copy; 2026 Priya Baral. CET138 Full Stack Development, Assessment 1.</div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
